@@ -6,6 +6,8 @@ topics: ["duckduckgo", "javascript", "privacy", "webtool"]
 published: true
 ---
 
+@[card](https://mao2009.github.io/Duckmail-Generator/)
+
 ## はじめに
 
 皆さんは、DuckDuckGoが提供している無料のメール保護サービス「**Email Protection**（`@duck.com`）」を使っていますか？
