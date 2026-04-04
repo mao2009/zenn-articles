@@ -13,7 +13,7 @@ C#は非常に柔軟な言語ですが、大規模開発や複雑なロジック
 この記事では、PureSharpがどのようにしてC#コードの堅牢性を高めるのか紹介します。
 
 [![NuGet](https://img.shields.io/nuget/v/loach.PureSharp.svg)](https://www.nuget.org/packages/loach.PureSharp)
-[GitHub リポジトリ](https://github.com/mao2009/PureSharp)
+@[GitHub リポジトリ](https://github.com/mao2009/PureSharp)
 
 ## この記事を読むとできるようになること
 
