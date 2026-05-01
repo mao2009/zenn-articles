@@ -3,7 +3,7 @@ title: ".NETパッケージをNuGetにAPI経由でアップロードする方法
 emoji: "🚀"
 type: "tech"
 topics: ["nuget", "dotnet", "api", "package-management", "ci-cd", "publish", "github-actions", "secrets"]
-published: false
+published: true
 ---
 
 .NETで開発したライブラリやツールをNuGetパッケージとして公開する際、手動でのアップロードは手間がかかります。特にCI/CDパイプラインで自動化したい場合、API経由でのプッシュが不可欠です。
