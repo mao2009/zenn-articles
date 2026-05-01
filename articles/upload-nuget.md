@@ -98,20 +98,20 @@ steps:
 - name: Setup .NET
   uses: actions/setup-dotnet@v4
   with:
-    dotnet-version: '8.0.x' # 使用する.NET SDKのバージョンを指定
+    dotnet-version: '10.0.103' # 使用する.NET SDKのバージョンを指定
 
 - name: Build NuGet package
-  run: dotnet pack --configuration Release
+  run: dotnet pack --configuration Release -o out
 
 - name: Push NuGet package
-  run: dotnet nuget push "bin/Release/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+  run: dotnet nuget push "out/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
 ```
 
 この例では、`{{ secrets.NUGET_API_KEY }}` がGitHub Secretsで設定したAPIキーを参照しています。
 
 ### 【重要】パッケージ出力パスの確認
 
-`dotnet nuget push` コマンドで指定する `.nupkg` ファイルのパス（例: `"bin/Release/*.nupkg"` や `"src/**/*.nupkg"`）は、プロジェクトのビルド設定やCI/CD環境によって出力場所が異なります。
+`dotnet nuget push` コマンドで指定する `.nupkg` ファイルのパス（例: `"out/*.nupkg"`）は、プロジェクトのビルド設定やCI/CD環境によって出力場所が異なります。
 
 **実際にパッケージが生成される場所を確認し、コマンド内のパスを適切に修正してください。** `dotnet pack` コマンドの実行ログや、ビルド成果物が格納されるディレクトリを確認すると、正しいパスを特定できます。
 
