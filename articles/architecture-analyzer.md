@@ -247,6 +247,98 @@ Architecture Contractに `layerDeclaration` を定義すると、
 
 といった状態を診断できます。
 
+例えば、DomainとApplicationを表す属性を用意して、次のようにArchitecture Contractへ登録します。
+
+```json
+{
+  "layers": [
+    {
+      "name": "Domain",
+      "namespaceRoots": ["MyApp.Domain"]
+    },
+    {
+      "name": "Application",
+      "namespaceRoots": ["MyApp.Application"]
+    }
+  ],
+  "layerDeclaration": {
+    "required": true,
+    "markerAttributes": [
+      {
+        "attributeFqn": "MyApp.Architecture.DomainAttribute",
+        "layer": "Domain"
+      },
+      {
+        "attributeFqn": "MyApp.Architecture.ApplicationAttribute",
+        "layer": "Application"
+      }
+    ],
+    "validateNamespaceConsistency": true,
+    "markerNamespace": "MyApp.Architecture"
+  }
+}
+```
+
+属性自体は通常のC#属性として定義できます。
+
+```csharp
+namespace MyApp.Architecture;
+
+[AttributeUsage(AttributeTargets.Class)]
+public sealed class DomainAttribute : Attribute
+{
+}
+
+[AttributeUsage(AttributeTargets.Class)]
+public sealed class ApplicationAttribute : Attribute
+{
+}
+```
+
+あとは対象の型に属性を付与します。
+
+```csharp
+using MyApp.Architecture;
+
+namespace MyApp.Domain;
+
+[Domain]
+public class Order
+{
+}
+```
+
+この例では、`Order` はnamespaceからも属性からもDomainレイヤーとして判定されるため問題ありません。
+
+一方、Domain namespace内の型にApplication属性を付けると、namespaceから判定したレイヤーと属性による宣言が食い違います。
+
+```csharp
+using MyApp.Architecture;
+
+namespace MyApp.Domain;
+
+[Application]
+public class Order
+{
+}
+```
+
+`validateNamespaceConsistency` が `true` の場合、このような不一致はAARC006として警告されます。
+
+また、`required` を `true` にしているため、対象となるクラスに認識可能なレイヤー属性が一つも付いていなければAARC004、複数の異なるレイヤー属性を同時に付ければAARC005として検出されます。
+
+```csharp
+using MyApp.Architecture;
+
+namespace MyApp.Domain;
+
+[Domain]
+[Application]
+public class Order
+{
+}
+```
+
 namespaceの配置だけでなく、コード側でも明示的に「この型はどのレイヤーなのか」を宣言したい場合に利用できます。
 
 ## Interop境界もチェックできる
