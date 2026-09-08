@@ -3,7 +3,7 @@ title: "設計書だけでは守れないので、C#のアーキテクチャル�
 emoji: "🏗️"
 type: "tech"
 topics: ["csharp", "roslyn", "dotnet", "architecture", "静的解析"]
-published: false
+published: true
 ---
 
 C#でレイヤードアーキテクチャやClean Architectureを採用していると、
