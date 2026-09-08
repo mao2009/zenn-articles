@@ -204,7 +204,7 @@ ArchitectureAnalyzerはNuGetパッケージとして公開しています。
 ```xml
 <ItemGroup>
   <PackageReference Include="loach.ArchitectureAnalyzer"
-                    Version="0.0.1"
+                    Version="0.1.0"
                     PrivateAssets="all" />
   <AdditionalFiles Include="architecture.contract.json" />
 </ItemGroup>
@@ -219,10 +219,6 @@ dotnet build
 ```
 
 Architecture Contractに違反するコードがあれば、Roslyn Diagnosticとして報告されます。
-
-:::message
-2026年9月時点でNuGetに公開している `loach.ArchitectureAnalyzer 0.0.1` に含まれる診断はAARC001〜AARC003です。AARC004〜AARC008はmainブランチには実装済みですが、次のリリース待ちです。
-:::
 
 ## CIでもそのまま利用できる
 
@@ -241,7 +237,7 @@ ArchitectureAnalyzerの主要な診断はコンパイルエラーとして扱わ
 
 ## 属性ベースのレイヤー宣言にも対応
 
-ArchitectureAnalyzerのmainブランチでは、namespaceだけでなく属性を使ったレイヤー宣言にも対応しています。
+ArchitectureAnalyzer 0.1.0では、namespaceだけでなく属性を使ったレイヤー宣言にも対応しています。
 
 Architecture Contractに `layerDeclaration` を定義すると、
 
@@ -253,15 +249,11 @@ Architecture Contractに `layerDeclaration` を定義すると、
 
 namespaceの配置だけでなく、コード側でも明示的に「この型はどのレイヤーなのか」を宣言したい場合に利用できます。
 
-この機能はAARC004〜AARC006として実装されています。
-
 ## Interop境界もチェックできる
 
-ArchitectureAnalyzerを作るきっかけとなったプロジェクトでは、C#だけでなくNativeコードとのInteropも利用しています。
+ArchitectureAnalyzer 0.1.0では、特定のInterop用属性を持つメソッドが、許可されたレイヤー以外に置かれていないかを検証する `interopBoundaryRules` にも対応しています。
 
-そのためmainブランチでは、特定のInterop用属性を持つメソッドが、許可されたレイヤー以外に置かれていないかを検証する `interopBoundaryRules` にも対応しています。
-
-例えばNative APIへの入口をInfrastructureのような特定レイヤーに閉じ込めたい場合、境界を越えたInterop宣言をAARC007で検出できます。
+例えばNative APIへの入口をInfrastructureのような特定レイヤーに閉じ込めたい場合、境界を越えたInterop宣言を検出できます。
 
 ## ArchitectureAnalyzerでできないこと
 
