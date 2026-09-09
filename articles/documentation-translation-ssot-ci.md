@@ -3,7 +3,7 @@ title: "OSSの英語ドキュメントをSSOTにして、翻訳の陳腐化をCI
 emoji: "🌐"
 type: "tech"
 topics: ["githubactions", "documentation", "oss", "powershell", "ci"]
-published: false
+published: true
 ---
 
 OSSを日本語と英語の両方で公開していると、READMEや設計ドキュメントの翻訳を用意したくなることがあります。
