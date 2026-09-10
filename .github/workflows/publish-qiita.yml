@@ -1,0 +1,57 @@
+name: Publish Qiita articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles/**.md"
+      - "scripts/publish_qiita.py"
+      - ".github/workflows/publish-qiita.yml"
+      - ".qiita-ids.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-qiita
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish articles to Qiita
+        id: publish
+        continue-on-error: true
+        env:
+          QIITA_ACCESS_TOKEN: ${{ secrets.QIITA_ACCESS_TOKEN }}
+        run: python scripts/publish_qiita.py
+
+      - name: Persist Qiita item IDs
+        if: always()
+        run: |
+          if git diff --quiet -- .qiita-ids.json; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .qiita-ids.json
+          git commit -m "chore: persist Qiita item IDs"
+          git pull --rebase origin main
+          git push
+
+      - name: Fail if publishing failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
