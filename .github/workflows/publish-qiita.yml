@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "articles/**.md"
+      - "articles-qiita/**.md"
       - "scripts/publish_qiita.py"
       - ".github/workflows/publish-qiita.yml"
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
             echo "::warning::.qiita-ids.json is missing; skipping publish to avoid duplicate Qiita items."
           fi
 
-      - name: Publish articles to Qiita
+      - name: Publish independent Qiita articles
         id: publish
         if: steps.qiita_state.outputs.ready == 'true'
         continue-on-error: true
