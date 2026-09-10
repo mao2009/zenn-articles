@@ -4,6 +4,7 @@ published: true
 description: A practical way to make one language canonical and detect stale translations automatically in GitHub Actions.
 tags: [opensource, documentation, githubactions, ci]
 canonical_url: https://zenn.dev/loach/articles/documentation-translation-ssot-ci
+devto_id: 4623431
 ---
 
 Publishing an OSS project in multiple languages is useful, but translated documentation introduces a maintenance problem very quickly.
