@@ -12,12 +12,16 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 API_BASE = "https://dev.to/api/articles"
 ACCEPT = "application/vnd.forem.api-v1+json"
+REQUEST_INTERVAL_SECONDS = 10
+MAX_RATE_LIMIT_RETRIES = 6
+DEFAULT_RATE_LIMIT_WAIT_SECONDS = 60
 
 
 def parse_scalar(value: str):
@@ -68,25 +72,50 @@ def load_article(path: Path):
     return meta, body.lstrip("\n"), text
 
 
+def _retry_delay(headers, attempt: int) -> int:
+    retry_after = headers.get("Retry-After") if headers else None
+    if retry_after:
+        try:
+            return max(1, int(float(retry_after)))
+        except ValueError:
+            pass
+    return DEFAULT_RATE_LIMIT_WAIT_SECONDS * (attempt + 1)
+
+
 def request_devto(api_key: str, method: str, url: str, payload: dict):
     data = json.dumps(payload).encode("utf-8")
-    request = Request(
-        url,
-        data=data,
-        method=method,
-        headers={
-            "api-key": api_key,
-            "accept": ACCEPT,
-            "content-type": "application/json",
-            "user-agent": "mao2009-zenn-articles-devto-publisher/1.0",
-        },
-    )
-    try:
-        with urlopen(request, timeout=30) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"DEV.to API returned HTTP {exc.code}: {body}") from exc
+
+    for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
+        request = Request(
+            url,
+            data=data,
+            method=method,
+            headers={
+                "api-key": api_key,
+                "accept": ACCEPT,
+                "content-type": "application/json",
+                "user-agent": "mao2009-zenn-articles-devto-publisher/1.1",
+            },
+        )
+        try:
+            with urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 429 and attempt < MAX_RATE_LIMIT_RETRIES:
+                delay = _retry_delay(exc.headers, attempt)
+                print(
+                    f"DEV.to rate limit reached; retrying in {delay}s "
+                    f"({attempt + 1}/{MAX_RATE_LIMIT_RETRIES})...",
+                    flush=True,
+                )
+                time.sleep(delay)
+                continue
+            raise RuntimeError(
+                f"DEV.to API returned HTTP {exc.code}: {body}"
+            ) from exc
+
+    raise RuntimeError("DEV.to request failed after rate-limit retries")
 
 
 def write_devto_id(path: Path, original: str, article_id: int):
@@ -102,11 +131,7 @@ def write_devto_id(path: Path, original: str, article_id: int):
         marker = "---\n"
         first = original.find(marker)
         second = original.find(marker, first + len(marker))
-        updated = (
-            original[:second]
-            + f"devto_id: {article_id}\n"
-            + original[second:]
-        )
+        updated = original[:second] + f"devto_id: {article_id}\n" + original[second:]
     path.write_text(updated, encoding="utf-8")
 
 
@@ -150,7 +175,9 @@ def main():
     if not paths:
         paths = sorted(Path("articles-en").glob("*.md"))
 
-    for path in paths:
+    for index, path in enumerate(paths):
+        if index:
+            time.sleep(REQUEST_INTERVAL_SECONDS)
         publish_file(path, api_key)
     return 0
 
