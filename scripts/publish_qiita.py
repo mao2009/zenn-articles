@@ -48,6 +48,69 @@ def parse_scalar(value: str):
     return value.strip('"\'')
 
 
+def parse_front_matter(front: str, path: Path) -> dict:
+    """Parse the simple YAML shapes used by Zenn front matter.
+
+    Supports scalars, inline lists, and indented block lists such as:
+
+    topics:
+      - "linux"
+      - "fedora"
+
+    This intentionally avoids a third-party YAML dependency in the Actions job.
+    """
+    meta: dict[str, object] = {}
+    lines = front.strip().splitlines()
+    index = 0
+
+    while index < len(lines):
+        raw_line = lines[index]
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            index += 1
+            continue
+
+        # A list item here is only valid as part of a preceding block-list key;
+        # those items are consumed in the branch below.
+        if raw_line[:1].isspace():
+            raise ValueError(f"{path}: unsupported front matter line: {raw_line}")
+        if ":" not in raw_line:
+            raise ValueError(f"{path}: unsupported front matter line: {raw_line}")
+
+        key, value = raw_line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+
+        if value:
+            meta[key] = parse_scalar(value)
+            index += 1
+            continue
+
+        # Empty value may introduce an indented YAML list.
+        items: list[object] = []
+        cursor = index + 1
+        while cursor < len(lines):
+            candidate = lines[cursor]
+            candidate_stripped = candidate.strip()
+            if not candidate_stripped or candidate_stripped.startswith("#"):
+                cursor += 1
+                continue
+            if not candidate[:1].isspace():
+                break
+            if not candidate_stripped.startswith("-"):
+                raise ValueError(
+                    f"{path}: unsupported nested front matter line: {candidate}"
+                )
+            item = candidate_stripped[1:].strip()
+            items.append(parse_scalar(item))
+            cursor += 1
+
+        meta[key] = items
+        index = cursor
+
+    return meta
+
+
 def load_article(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
@@ -58,15 +121,7 @@ def load_article(path: Path):
     except ValueError as exc:
         raise ValueError(f"{path}: malformed front matter") from exc
 
-    meta = {}
-    for raw_line in front.strip().splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-        if ":" not in line:
-            raise ValueError(f"{path}: unsupported front matter line: {raw_line}")
-        key, value = line.split(":", 1)
-        meta[key.strip()] = parse_scalar(value)
+    meta = parse_front_matter(front, path)
 
     for required in ("title", "type", "topics", "published"):
         if required not in meta:
