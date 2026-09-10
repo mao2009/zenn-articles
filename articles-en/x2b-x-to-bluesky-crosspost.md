@@ -4,6 +4,7 @@ published: true
 description: "How I turned a simple X-to-Bluesky cross-poster into a tool with duplicate prevention, grapheme-safe truncation, OGP handling, retries, and dry-run support."
 tags: ["python", "bluesky", "automation", "opensource"]
 canonical_url: "https://zenn.dev/loach/articles/x2b-x-to-bluesky-crosspost"
+devto_id: 4623308
 ---
 
 ## Introduction
