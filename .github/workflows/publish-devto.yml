@@ -31,11 +31,14 @@ jobs:
           python-version: "3.12"
 
       - name: Publish articles to DEV.to
+        id: publish
+        continue-on-error: true
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
         run: python scripts/publish_devto.py
 
       - name: Persist DEV.to article IDs
+        if: always()
         run: |
           if git diff --quiet -- articles-en; then
             exit 0
@@ -45,4 +48,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add articles-en
           git commit -m "chore: persist DEV.to article IDs"
+          git pull --rebase origin main
           git push
+
+      - name: Fail if publishing failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
