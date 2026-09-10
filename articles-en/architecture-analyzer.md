@@ -4,6 +4,7 @@ published: true
 description: I built ArchitectureAnalyzer to turn layered architecture rules into compile-time diagnostics.
 tags: [csharp, dotnet, roslyn, architecture]
 canonical_url: https://zenn.dev/loach/articles/architecture-analyzer
+devto_id: 4623363
 ---
 
 When a C# project adopts layered architecture or Clean Architecture, we often define rules such as:
