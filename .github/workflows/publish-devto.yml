@@ -1,0 +1,48 @@
+name: Publish DEV.to articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles-en/**.md"
+      - "scripts/publish_devto.py"
+      - ".github/workflows/publish-devto.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-devto
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish articles to DEV.to
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: python scripts/publish_devto.py
+
+      - name: Persist DEV.to article IDs
+        run: |
+          if git diff --quiet -- articles-en; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles-en
+          git commit -m "chore: persist DEV.to article IDs"
+          git push
