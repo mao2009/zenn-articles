@@ -4,6 +4,7 @@ published: true
 description: PureSharp uses Roslyn analyzers to enforce purity, immutability conventions, and safer control flow in C#.
 tags: [csharp, dotnet, roslyn, functional]
 canonical_url: https://zenn.dev/loach/articles/publish_puresharp
+devto_id: 4623767
 ---
 
 C# is a very flexible language, but that flexibility also makes it easy for side effects and mutable state to spread through a codebase.

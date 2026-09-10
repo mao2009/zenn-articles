@@ -4,6 +4,7 @@ published: true
 description: How to avoid accidental sends in OpenCode by remapping Enter and Ctrl+Enter, including Windows Terminal handling.
 tags: [ai, opencode, terminal, productivity]
 canonical_url: https://zenn.dev/loach/articles/f97473547a6bbb
+devto_id: 4623763
 ---
 
 Another OpenCode behavior I wanted to change was message submission.

@@ -4,6 +4,7 @@ published: true
 description: How to push .NET packages to NuGet.org safely with dotnet nuget push and GitHub Actions secrets.
 tags: [dotnet, nuget, githubactions, cicd]
 canonical_url: https://zenn.dev/loach/articles/upload-nuget
+devto_id: 4623806
 ---
 
 Publishing a .NET library manually is fine once or twice, but it becomes tedious when releases are frequent or automated through CI/CD.

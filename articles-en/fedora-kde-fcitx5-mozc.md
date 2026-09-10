@@ -4,6 +4,7 @@ published: true
 description: A practical Fedora KDE setup for Japanese input with Fcitx5 + Mozc and Mac-like conversion key behavior.
 tags: [linux, fedora, kde, japanese]
 canonical_url: https://zenn.dev/loach/articles/24ea3ab58f3d3a
+devto_id: 4623727
 ---
 
 After moving to Fedora KDE, one of the first things I wanted to fix was Japanese input.

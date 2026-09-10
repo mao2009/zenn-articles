@@ -4,6 +4,7 @@ published: true
 description: A small OpenCode keybinding change that prevents Ctrl+C from closing the entire session.
 tags: [ai, opencode, terminal, productivity]
 canonical_url: https://zenn.dev/loach/articles/3134a531a303f2
+devto_id: 4623729
 ---
 
 OpenCode is powerful, but one default behavior kept getting in my way: pressing `Ctrl + C` could close the application itself.
