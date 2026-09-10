@@ -7,7 +7,6 @@ on:
       - "articles/**.md"
       - "scripts/publish_qiita.py"
       - ".github/workflows/publish-qiita.yml"
-      - ".qiita-ids.json"
   workflow_dispatch:
 
 permissions:
@@ -31,17 +30,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check Qiita ID state
+        id: qiita_state
+        run: |
+          if [ -f .qiita-ids.json ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::.qiita-ids.json is missing; skipping publish to avoid duplicate Qiita items."
+          fi
+
       - name: Publish articles to Qiita
         id: publish
+        if: steps.qiita_state.outputs.ready == 'true'
         continue-on-error: true
         env:
           QIITA_ACCESS_TOKEN: ${{ secrets.QIITA_ACCESS_TOKEN }}
         run: python scripts/publish_qiita.py
 
       - name: Persist Qiita item IDs
-        if: always()
+        if: always() && steps.qiita_state.outputs.ready == 'true'
         run: |
-          if git diff --quiet -- .qiita-ids.json; then
+          if [ -z "$(git status --porcelain -- .qiita-ids.json)" ]; then
             exit 0
           fi
 
