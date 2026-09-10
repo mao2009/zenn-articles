@@ -1,0 +1,59 @@
+name: Publish Hatena Blog articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles-hatena/**.md"
+      - "scripts/publish_hatena.py"
+      - ".github/workflows/publish-hatena.yml"
+      - ".hatena-ids.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-hatena
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish articles to Hatena Blog
+        id: publish
+        continue-on-error: true
+        env:
+          HATENA_ID: ${{ secrets.HATENA_ID }}
+          HATENA_API_KEY: ${{ secrets.HATENA_API_KEY }}
+          HATENA_ATOMPUB_ROOT: ${{ secrets.HATENA_ATOMPUB_ROOT }}
+        run: python scripts/publish_hatena.py
+
+      - name: Persist Hatena entry IDs
+        if: always()
+        run: |
+          if git diff --quiet -- .hatena-ids.json; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .hatena-ids.json
+          git commit -m "chore: persist Hatena entry IDs"
+          git pull --rebase origin main
+          git push
+
+      - name: Fail if publishing failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
