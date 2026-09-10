@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+reviews:
+  auto_review:
+    enabled: false
+    description_keyword: ""
+  slop_detection:
+    enabled: false
+
+chat:
+  auto_reply: false
