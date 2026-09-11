@@ -7,8 +7,12 @@ on:
       - "articles-hatena/**.md"
       - "scripts/publish_hatena.py"
       - ".github/workflows/publish-hatena.yml"
-      - ".hatena-ids.json"
   workflow_dispatch:
+    inputs:
+      article_path:
+        description: "Hatena article path to publish (for example articles-hatena/example.md)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -31,14 +35,53 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish articles to Hatena Blog
+      - name: Publish changed Hatena articles
         id: publish
         continue-on-error: true
         env:
           HATENA_ID: ${{ secrets.HATENA_ID }}
           HATENA_API_KEY: ${{ secrets.HATENA_API_KEY }}
           HATENA_ATOMPUB_ROOT: ${{ secrets.HATENA_ATOMPUB_ROOT }}
-        run: python scripts/publish_hatena.py
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+          MANUAL_ARTICLE_PATH: ${{ inputs.article_path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          files=()
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            article="$MANUAL_ARTICLE_PATH"
+            if [[ ! "$article" =~ ^articles-hatena/[^/]+\.md$ ]]; then
+              echo "Invalid article_path: $article" >&2
+              exit 1
+            fi
+            if [[ ! -f "$article" ]]; then
+              echo "Article does not exist: $article" >&2
+              exit 1
+            fi
+            files+=("$article")
+          else
+            if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+              while IFS= read -r file; do
+                [[ -n "$file" ]] && files+=("$file")
+              done < <(git diff-tree --no-commit-id --name-only --diff-filter=ACMR -r "$CURRENT_SHA" -- 'articles-hatena/*.md')
+            else
+              while IFS= read -r file; do
+                [[ -n "$file" ]] && files+=("$file")
+              done < <(git diff --name-only --diff-filter=ACMR "$BEFORE_SHA" "$CURRENT_SHA" -- 'articles-hatena/*.md')
+            fi
+          fi
+
+          if (( ${#files[@]} == 0 )); then
+            echo "No added or modified Hatena articles in this run; nothing to publish."
+            exit 0
+          fi
+
+          printf 'Publishing Hatena article: %s\n' "${files[@]}"
+          python scripts/publish_hatena.py "${files[@]}"
 
       - name: Persist Hatena entry IDs
         if: always()
