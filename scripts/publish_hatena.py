@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Publish Markdown files from articles-hatena/ to Hatena Blog via AtomPub.
+"""Publish explicitly selected Markdown files from articles-hatena/ to Hatena Blog.
 
 Hatena-specific articles are intentionally separate from Zenn/Qiita content.
 Remote entry metadata is stored in .hatena-ids.json so later runs update the
 same entries instead of creating duplicates.
+
+For safety, this script never publishes every article implicitly. One or more
+article paths must be passed explicitly by the caller.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ IDS_PATH = Path(".hatena-ids.json")
 REQUEST_INTERVAL_SECONDS = 2
 MAX_RETRIES = 5
 DEFAULT_RETRY_WAIT_SECONDS = 30
+ARTICLE_ROOT = Path("articles-hatena")
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 APP_NS = "http://www.w3.org/2007/app"
@@ -271,6 +275,18 @@ def parse_response_metadata(headers, body: bytes) -> dict[str, str]:
     return result
 
 
+def validate_article_path(path: Path) -> Path:
+    normalized = Path(os.path.normpath(path.as_posix()))
+    try:
+        normalized.relative_to(ARTICLE_ROOT)
+    except ValueError as exc:
+        raise ValueError(f"Refusing to publish path outside {ARTICLE_ROOT}: {path}") from exc
+
+    if normalized.parent != ARTICLE_ROOT or normalized.suffix.lower() != ".md":
+        raise ValueError(f"Unsupported Hatena article path: {path}")
+    return normalized
+
+
 def publish_file(
     path: Path,
     hatena_id: str,
@@ -345,17 +361,16 @@ def main() -> int:
     if not atompub_root.startswith("https://"):
         raise ValueError("HATENA_ATOMPUB_ROOT must use https://")
 
+    paths = [validate_article_path(Path(arg)) for arg in sys.argv[1:]]
+    if not paths:
+        print(
+            "No Hatena article paths were supplied; refusing implicit full-directory publish."
+        )
+        return 0
+
     collection_url = f"{atompub_root}/entry"
     auth_header = basic_auth_header(hatena_id, api_key)
     ids = load_ids()
-
-    paths = [Path(arg) for arg in sys.argv[1:]]
-    if not paths:
-        paths = sorted(Path("articles-hatena").glob("*.md"))
-
-    if not paths:
-        print("No Hatena articles found; nothing to publish.")
-        return 0
 
     first_request = True
     for path in paths:
