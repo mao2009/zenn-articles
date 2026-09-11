@@ -40,13 +40,59 @@ jobs:
             echo "::warning::.qiita-ids.json is missing; skipping publish to avoid duplicate Qiita items."
           fi
 
-      - name: Publish independent Qiita articles
-        id: publish
+      - name: Collect changed Qiita articles
+        id: changed
         if: steps.qiita_state.outputs.ready == 'true'
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mapfile -t files < <(find articles-qiita -maxdepth 1 -type f -name '*.md' -print | sort)
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+              before="${{ github.event.after }}^"
+            fi
+
+            mapfile -t files < <(
+              git diff --name-only --diff-filter=ACMR "$before" "${{ github.event.after }}" -- 'articles-qiita/*.md' \
+                | sort -u
+            )
+          fi
+
+          existing=()
+          for file in "${files[@]}"; do
+            if [ -f "$file" ]; then
+              existing+=("$file")
+            fi
+          done
+
+          if [ "${#existing[@]}" -eq 0 ]; then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No changed Qiita article files to publish."
+            exit 0
+          fi
+
+          echo "has_files=true" >> "$GITHUB_OUTPUT"
+          {
+            echo 'files<<EOF'
+            printf '%s\n' "${existing[@]}"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+          printf 'Qiita publish targets:\n'
+          printf ' - %s\n' "${existing[@]}"
+
+      - name: Publish changed Qiita articles
+        id: publish
+        if: steps.qiita_state.outputs.ready == 'true' && steps.changed.outputs.has_files == 'true'
         continue-on-error: true
         env:
           QIITA_ACCESS_TOKEN: ${{ secrets.QIITA_ACCESS_TOKEN }}
-        run: python scripts/publish_qiita.py
+          QIITA_FILES: ${{ steps.changed.outputs.files }}
+        shell: bash
+        run: |
+          mapfile -t files <<< "$QIITA_FILES"
+          python scripts/publish_qiita.py "${files[@]}"
 
       - name: Persist Qiita item IDs
         if: always() && steps.qiita_state.outputs.ready == 'true'
