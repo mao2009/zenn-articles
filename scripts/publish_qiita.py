@@ -24,6 +24,7 @@ QIITA_ARTICLES_DIR = Path("articles-qiita")
 REQUEST_INTERVAL_SECONDS = 2
 MAX_RATE_LIMIT_RETRIES = 6
 DEFAULT_RATE_LIMIT_WAIT_SECONDS = 60
+POST_FREQUENCY_LIMIT_TYPE = "too_many_requests"
 
 
 class QiitaApiError(RuntimeError):
@@ -144,6 +145,23 @@ def retry_delay(headers, attempt: int) -> int:
     return DEFAULT_RATE_LIMIT_WAIT_SECONDS * (attempt + 1)
 
 
+def parse_qiita_error(body: str) -> tuple[str | None, str | None]:
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        return None, None
+
+    if not isinstance(payload, dict):
+        return None, None
+
+    error_type = payload.get("type")
+    message = payload.get("message")
+    return (
+        str(error_type) if error_type is not None else None,
+        str(message) if message is not None else None,
+    )
+
+
 def request_qiita(token: str, method: str, url: str, payload: dict):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
 
@@ -156,7 +174,7 @@ def request_qiita(token: str, method: str, url: str, payload: dict):
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/json",
                 "Content-Type": "application/json; charset=utf-8",
-                "User-Agent": "mao2009-qiita-publisher/2.0",
+                "User-Agent": "mao2009-qiita-publisher/2.1",
             },
         )
         try:
@@ -164,15 +182,29 @@ def request_qiita(token: str, method: str, url: str, payload: dict):
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
+            error_type, message = parse_qiita_error(body)
+
+            if exc.code == 429 and error_type == POST_FREQUENCY_LIMIT_TYPE:
+                detail = message or "Qiita temporarily limited article publishing."
+                print(
+                    "Qiita article-posting frequency limit reached; "
+                    "not retrying because this limit is not expected to clear within minutes.\n"
+                    f"Qiita response: {detail}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                raise QiitaApiError(exc.code, body) from exc
+
             if exc.code == 429 and attempt < MAX_RATE_LIMIT_RETRIES:
                 delay = retry_delay(exc.headers, attempt)
                 print(
-                    f"Qiita rate limit reached; retrying in {delay}s "
+                    f"Qiita API rate limit reached; retrying in {delay}s "
                     f"({attempt + 1}/{MAX_RATE_LIMIT_RETRIES})...",
                     flush=True,
                 )
                 time.sleep(delay)
                 continue
+
             raise QiitaApiError(exc.code, body) from exc
 
     raise RuntimeError("Qiita request failed after rate-limit retries")
