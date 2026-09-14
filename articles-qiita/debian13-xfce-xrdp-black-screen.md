@@ -8,6 +8,7 @@ topics:
   - Proxmox
   - Linux
 published: true
+# publish-trigger: 2026-09-14
 ---
 
 Proxmox上にDebian 13のVMを構築し、WindowsからGUIで操作するためにxrdpを導入しました。
