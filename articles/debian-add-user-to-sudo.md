@@ -3,7 +3,7 @@ title: "Debianで一般ユーザーをsudoグループに追加する方法"
 emoji: "🔐"
 type: "tech"
 topics: ["Debian", "Linux", "sudo"]
-published: false
+published: true
 ---
 
 Debianで一般ユーザーから`sudo`を使えるようにするには、そのユーザーを`sudo`グループに追加します。
