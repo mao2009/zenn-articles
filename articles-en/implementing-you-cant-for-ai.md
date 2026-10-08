@@ -2,7 +2,7 @@
 title: "Implementing 'You Can't' for AI Coding Agents"
 published: true
 description: "Why coding-agent guardrails should be enforced by analyzers and CI, not only written in prompts."
-tags: ai, dotnet, csharp, opensource
+tags: [ai, dotnet, csharp, opensource]
 ---
 
 AI coding agents are getting better at writing software. I use them in my own open-source projects, too.
