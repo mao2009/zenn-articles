@@ -35,6 +35,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test DEV.to publisher selection
+        run: python -m unittest discover -s tests -p 'test_publish_devto.py' -v
+
       - name: Publish only selected DEV.to articles
         id: publish
         continue-on-error: true
