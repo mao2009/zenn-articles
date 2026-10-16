@@ -86,13 +86,15 @@ jobs:
       - name: Persist Hatena entry IDs
         if: always()
         run: |
-          if git diff --quiet -- .hatena-ids.json; then
+          # git diff --quiet ignores untracked files, including the first IDs file.
+          # Stage first, then compare the index so first-time creations are retained.
+          git add -- .hatena-ids.json
+          if git diff --cached --quiet -- .hatena-ids.json; then
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .hatena-ids.json
           git commit -m "chore: persist Hatena entry IDs"
           git pull --rebase origin main
           git push
