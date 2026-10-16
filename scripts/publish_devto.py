@@ -165,15 +165,33 @@ def publish_file(path: Path, api_key: str):
     print(f"Created DEV.to article {new_id}: {path}")
 
 
-def main():
-    api_key = os.getenv("DEVTO_API_KEY")
-    if not api_key:
-        print("DEVTO_API_KEY is not configured; skipping DEV.to publish.")
-        return 0
+ARTICLE_ROOT = Path("articles-en")
 
-    paths = [Path(arg) for arg in sys.argv[1:]]
-    if not paths:
-        paths = sorted(Path("articles-en").glob("*.md"))
+
+def validate_article_path(raw: str) -> Path:
+    path = Path(raw)
+    # This publisher must never follow an arbitrary path or bulk-publish a tree.
+    if path.parent != ARTICLE_ROOT or path.suffix != ".md" or path.is_symlink():
+        raise ValueError(f"Unsupported DEV.to article path: {raw}")
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return path
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(
+            "No explicit articles-en/*.md paths supplied; refusing bulk publish.",
+            file=sys.stderr,
+        )
+        return 2
+
+    # Validate all targets before making the first external API call.
+    paths = list(dict.fromkeys(validate_article_path(arg) for arg in sys.argv[1:]))
+    api_key = os.getenv("DEVTO_API_KEY", "").strip()
+    if not api_key:
+        print("DEVTO_API_KEY is not configured; refusing publication.", file=sys.stderr)
+        return 2
 
     for index, path in enumerate(paths):
         if index:
