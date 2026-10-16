@@ -3,6 +3,7 @@ title: "Building an Open-Source PC Engine CD BIOS: From Reading Sectors to Runni
 published: true
 description: "An October 2026 development update on oss-pce-cd-bios: real Geargrafx diagnostics, CD sector reads, synthetic code execution, and the limits of the evidence."
 tags: [showdev, opensource, emulation, devjournal]
+devto_id: 4859795
 ---
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source effort to create a redistributable replacement for the **PC Engine / TurboGrafx-CD System Card BIOS**.
