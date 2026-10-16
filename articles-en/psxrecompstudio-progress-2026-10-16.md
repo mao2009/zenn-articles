@@ -3,6 +3,7 @@ title: "PSXRecompStudio Progress: Persona's Opening, a Recompiler Demo, and a Ru
 published: true
 description: "October 2026 progress on my PS1 static recompilation project: real opening imagery, a runnable five-instruction demo, runtime divergence, and an IPC improvement."
 tags: [showdev, opensource, devjournal, emulation]
+devto_id: 4859713
 ---
 
 I'm building [PSXRecompStudio](https://github.com/mao2009/PSXRecompStudio), an open-source research project exploring static recompilation of PlayStation 1 software.
