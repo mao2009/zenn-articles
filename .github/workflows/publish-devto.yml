@@ -8,6 +8,11 @@ on:
       - "scripts/publish_devto.py"
       - ".github/workflows/publish-devto.yml"
   workflow_dispatch:
+    inputs:
+      article_path:
+        description: "Single article to publish (articles-en/name.md)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -30,12 +35,56 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish articles to DEV.to
+      - name: Publish only selected DEV.to articles
         id: publish
         continue-on-error: true
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        run: python scripts/publish_devto.py
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+          MANUAL_ARTICLE_PATH: ${{ inputs.article_path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=()
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            article="$MANUAL_ARTICLE_PATH"
+            if [[ ! "$article" =~ ^articles-en/[^/]+\.md$ ]] || [[ ! -f "$article" ]] || [[ -L "$article" ]]; then
+              echo "Invalid article_path: $article" >&2
+              exit 1
+            fi
+            files+=("$article")
+          else
+            changes_file="$(mktemp)"
+            trap 'rm -f "$changes_file"' EXIT
+
+            if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+              git diff-tree --root --no-commit-id --name-only --diff-filter=ACMR -r "$CURRENT_SHA" -- 'articles-en/*.md' > "$changes_file"
+            else
+              # Fail closed if the event's base commit cannot be inspected.
+              git cat-file -e "${BEFORE_SHA}^{commit}"
+              git diff --name-only --diff-filter=ACMR "$BEFORE_SHA" "$CURRENT_SHA" -- 'articles-en/*.md' > "$changes_file"
+            fi
+
+            while IFS= read -r article; do
+              [[ -n "$article" ]] || continue
+              if [[ ! "$article" =~ ^articles-en/[^/]+\.md$ ]] || [[ ! -f "$article" ]] || [[ -L "$article" ]]; then
+                echo "Unsafe changed article path: $article" >&2
+                exit 1
+              fi
+              files+=("$article")
+            done < "$changes_file"
+          fi
+
+          if (( ${#files[@]} == 0 )); then
+            echo "No added or modified DEV.to articles; skipping API calls."
+            exit 0
+          fi
+
+          printf 'Publishing DEV.to article: %s\n' "${files[@]}"
+          python scripts/publish_devto.py "${files[@]}"
 
       - name: Persist DEV.to article IDs
         if: always()
@@ -46,7 +95,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles-en
+          git add -- articles-en
           git commit -m "chore: persist DEV.to article IDs"
           git pull --rebase origin main
           git push
