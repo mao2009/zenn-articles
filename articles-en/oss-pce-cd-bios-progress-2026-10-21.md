@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Progress: Tested HuC6280 Routines and ADPCM DMA"
 published: true
 description: "An October 21 progress report on original HuC6280 routines, real-core ADPCM DMA, CD status observations, and the limits of BIOS compatibility."
 tags: [showdev, opensource, emulation, devjournal]
+devto_id: 4886745
 ---
 
 I'm building [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source project aiming for a redistributable replacement for the PC Engine / TurboGrafx-CD System Card BIOS.
