@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Progress: 8 DEV Entries, 0 Verified Compatible APIs"
 published: true
 description: "The project went from one to eight implemented DEV ROM entry points. Here's what the real-core tests and reference-BIOS safety investigations actually prove."
 tags: [showdev, opensource, emulation, devjournal]
+devto_id: 4893574
 ---
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an effort to build an open-source replacement for the PC Engine / TurboGrafx-CD System Card BIOS.
