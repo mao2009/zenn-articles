@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Progress: 14 DEV Entries and a Synthetic Boot-Media Te
 published: true
 description: "Six more development-only System Card entry points, an independently checked synthetic CUE/BIN generator, and why none of this means BIOS compatibility yet."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 4938016
 ---
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source effort to create a redistributable replacement for the PC Engine / TurboGrafx-CD System Card BIOS.
