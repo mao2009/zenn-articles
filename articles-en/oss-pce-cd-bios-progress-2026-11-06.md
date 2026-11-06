@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: A Multi-Sector IPL Loader Now Runs from a 256 
 published: true
 description: "From single-sector PCEX experiments to multi-sector synthetic IPL loading, bank switching, and Geargrafx BIOS-buffer tests—with compatibility claims kept separate."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 4985527
 ---
 
 I'm building [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original, open-source replacement project for the PC Engine / TurboGrafx-CD System Card BIOS.
