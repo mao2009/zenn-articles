@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Reaching BIOS API Entry Points in Local Retail
 published: true
 description: "A CUE-aware test loader now observes API entry after the IPL on two locally held commercial discs, while all reference ABI and release gates remain blocked."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5008237
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source project aiming to replace the PC Engine / TurboGrafx-CD System Card firmware.
