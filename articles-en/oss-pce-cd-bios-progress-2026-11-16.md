@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Three Experimental Services in One Boot Path, 
 published: true
 description: "A real synthetic-disc READ(6) chain, a matched fake-RTS vs real-work comparison, and new joystick/VDC routines in the DEV ROM."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5044938
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source PC Engine / TurboGrafx-CD System Card replacement project.
