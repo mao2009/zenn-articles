@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Public IPL Wiring and a Narrow CD_READ FIRST-M
 published: true
 description: "A G5 diagnostic path now connects the PUBLIC IPL loader to experimental services, with a two-base CD_BASE variant and a fail-closed 2,048-byte CD_READ mode."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5061185
 ---
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original open-source project aiming at a PC Engine / TurboGrafx-CD System Card replacement.
