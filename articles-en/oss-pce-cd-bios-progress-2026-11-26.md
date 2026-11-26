@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: The Next Observed Blocker Is $2C, Not a Compat
 published: true
 description: "A nine-call commercial-disc trace reached candidate $2C with diagnostic-only returns, while reference ABI verification and release gates remain closed."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5121094
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
