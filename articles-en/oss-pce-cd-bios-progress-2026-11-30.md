@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Passive Reference-Firmware Traces, RUN-Button 
 published: true
 description: "Up to 640M execution-step budgets, careful handling of missing TABLE evidence, a permission-gated RUN-input experiment design, and GitHub Actions optimization."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5148297
 ---
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
