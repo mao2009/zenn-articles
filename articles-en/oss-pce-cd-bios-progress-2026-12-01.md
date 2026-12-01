@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: 15 Merged Test PRs and an 81-Slot Safety Net"
 published: true
 description: "A host-only testing wave adds API ledger, boundary, negative-verdict and safety regressions across 81 candidate BIOS slots, without claiming reference ABI compatibility."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5158475
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
