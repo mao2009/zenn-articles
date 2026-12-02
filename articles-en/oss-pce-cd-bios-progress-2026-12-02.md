@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: 22 DEV Routines, a Multibank PoC, and the Limi
 published: true
 description: "Four new development-only APIs bring the count to 22/81. A bank-switched MA_MUL8U proof of concept is merged, while staging CI parallelism still needs a deeper real-core test split."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5166138
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project working toward a PC Engine / TurboGrafx-CD System Card replacement.
