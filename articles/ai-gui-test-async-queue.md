@@ -8,7 +8,7 @@ published: true
 
 ## はじめに
 
-以前、[AI駆動開発におけるCIとテストの段階化](/articles/ai-ci-staged-testing)について紹介しました。
+以前、AI駆動開発におけるCIとテストの段階化について紹介しました。
 
 今回は、その取り組みの中で発生したGUIテスト特有の問題について書きます。
 
@@ -74,45 +74,17 @@ AIエージェントは実行要求を登録した後、GUIテストの完了を
 
 GUIテストランナーはキューから要求を取得し、既存の排他制御を利用して安全にテストを実行します。
 
-```mermaid
-gantt
-    title 従来の同期実行（概念図）
-    dateFormat X
-    axisFormat %s
-    section Agent A
-    実装 :a1, 0, 2
-    GUI :a2, 2, 4
-    section Agent B
-    実装 :b1, 0, 2
-    排他待ち :b2, 2, 4
-    GUI :b3, 4, 6
-    section Agent C
-    実装 :c1, 0, 2
-    排他待ち :c2, 2, 6
-    GUI :c3, 6, 8
-```
+```text
+従来（同期実行）
+Agent A : 実装 | GUI A
+Agent B : 実装 | 待機 | GUI B
+Agent C : 実装 | 待機 | 待機 | GUI C
 
-```mermaid
-gantt
-    title 非同期キュー導入後（概念図）
-    dateFormat X
-    axisFormat %s
-    section Agent A
-    実装 :a1, 0, 2
-    要求登録 :milestone, 2, 0s
-    別の開発作業 :a2, 2, 8
-    section Agent B
-    実装 :b1, 0, 2
-    要求登録 :milestone, 2, 0s
-    別の開発作業 :b2, 2, 8
-    section Agent C
-    実装 :c1, 0, 2
-    要求登録 :milestone, 2, 0s
-    別の開発作業 :c2, 2, 8
-    section GUI Runner
-    GUI A :g1, 2, 4
-    GUI B :g2, 4, 6
-    GUI C :g3, 6, 8
+改善後（非同期実行）
+Agent A : 実装 | 登録 | 別の開発作業
+Agent B : 実装 | 登録 | 別の開発作業
+Agent C : 実装 | 登録 | 別の開発作業
+Runner  :             | GUI A | GUI B | GUI C
 ```
 
 図は概念的な実行順序を示すもので、実測時間ではありません。
