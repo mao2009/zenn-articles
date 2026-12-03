@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Multibank Infrastructure and an 81-API Black-B
 published: true
 description: "Generalized experimental bank switching, an 81-row generated black-box contract ledger, a five-case runner PoC, and CI test sharding—without claiming reference ABI parity."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5173084
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project aimed at eventually building a PC Engine / TurboGrafx-CD System Card replacement.
