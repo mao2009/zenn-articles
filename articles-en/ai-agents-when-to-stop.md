@@ -3,6 +3,7 @@ title: "The Overengineering Problem in AI-Driven Development: Teaching AI Agents
 published: true
 tags: ["ai", "softwareengineering", "testing", "productivity"]
 description: "How explicit stopping criteria, risk-based testing, and review severity help AI coding agents avoid unnecessary work without weakening quality gates."
+devto_id: 5186800
 ---
 
 ## The problem is not always insufficient quality
