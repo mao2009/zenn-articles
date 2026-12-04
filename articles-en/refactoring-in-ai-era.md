@@ -3,6 +3,7 @@ title: "Refactoring in the AI Era: Does Clean Code Still Matter When AI Maintain
 published: true
 tags: ["ai", "refactoring", "softwareengineering", "architecture"]
 description: "Rethinking technical debt, token consumption, modularity, and testability when AI coding agents maintain software."
+devto_id: 5184508
 ---
 
 ## Introduction
