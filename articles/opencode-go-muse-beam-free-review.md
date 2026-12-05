@@ -87,3 +87,9 @@ Beam Freeも単発の作業なら十分に使えますが、自律作業では�
 参考：[OpenCode Go公式ページ](https://opencode.ai/console/go)
 
 ※2026年11月時点の利用経験に基づく個人的な感想です。
+
+## 関連記事
+
+- [OpenCodeがCtrl + Cで不意に終了するのを防ぐ設定方法](https://zenn.dev/loach/articles/3134a531a303f2)
+- [OpenCodeでEnterによる誤送信を防ぎ、Ctrl + Enterで送信する方法](https://zenn.dev/loach/articles/f97473547a6bbb)
+- [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)

@@ -161,3 +161,8 @@ GUIテストを並列化できなくても、GUIテストの待ち時間と開�
 テストを省略するのではなく、テストを待つことによる無駄を削減する。
 
 これもAI駆動開発に適した開発基盤の設計だと考えています。
+
+## 関連記事
+
+- [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
+- [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)

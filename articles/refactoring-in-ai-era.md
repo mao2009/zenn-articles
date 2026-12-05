@@ -163,3 +163,10 @@ AI時代に求められるのは、必ずしも最も美しいコードではあ
 人間とAIの双方が、安全かつ低コストで変更し続けられるコードです。
 
 リファクタリングを、コードを綺麗にする作業としてではなく、将来の変更コストを削減する投資として捉え直す必要があるのではないでしょうか。
+
+## 関連記事
+
+- [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)
+- [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
+- [OSSの英語ドキュメントをSSOTにして、翻訳の陳腐化をCIで検出する](https://zenn.dev/loach/articles/documentation-translation-ssot-ci)
+- [設計書だけでは守れないので、C#のアーキテクチャルールをコンパイル時にチェックするAnalyzerを作った](https://zenn.dev/loach/articles/architecture-analyzer)

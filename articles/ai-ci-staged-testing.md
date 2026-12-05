@@ -125,3 +125,10 @@ AI駆動開発では、コードの実装速度だけでなく、実装後の検
 検証の段階化、実行制御、並列化、品質ゲートを分けて設計することで、品質基準を維持しながら短いフィードバックループを目指せます。
 
 テストを減らすのではなく、必要なタイミングで必要なテストを実行する。これが今回の取り組みの中心です。
+
+## 関連記事
+
+- [AI駆動開発でGUIテストの完了を待つことをやめる ― 非同期テストキューの設計](https://zenn.dev/loach/articles/ai-gui-test-async-queue)
+- [AI時代のリファクタリング ― AIが保守するコードにも綺麗な設計は必要なのか？](https://zenn.dev/loach/articles/refactoring-in-ai-era)
+- [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)
+- [AIに「出来ない」を実装する ― プロンプトに頼らないコーディング制約](https://zenn.dev/loach/articles/implementing-you-cant-for-ai)

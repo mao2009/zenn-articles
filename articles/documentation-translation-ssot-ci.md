@@ -314,3 +314,8 @@ PSXRecompStudioでは、PlayStationのMIPS R3000Aを扱うため、
 @[card](https://github.com/mao2009/PSXRecompStudio)
 
 最後まで読んでいただきありがとうございました。
+
+## 関連記事
+
+- [AI時代のリファクタリング ― AIが保守するコードにも綺麗な設計は必要なのか？](https://zenn.dev/loach/articles/refactoring-in-ai-era)
+- [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)

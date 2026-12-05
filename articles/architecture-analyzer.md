@@ -417,3 +417,9 @@ ArchitectureAnalyzerでは、
 @[card](https://github.com/mao2009/ArchitectureAnalyzer)
 
 最後まで読んでいただきありがとうございました。
+
+## 関連記事
+
+- [AIに「出来ない」を実装する ― プロンプトに頼らないコーディング制約](https://zenn.dev/loach/articles/implementing-you-cant-for-ai)
+- [AI時代のリファクタリング ― AIが保守するコードにも綺麗な設計は必要なのか？](https://zenn.dev/loach/articles/refactoring-in-ai-era)
+- [PureSharp: C#で関数型プログラミングの安全性を手に入れる](https://zenn.dev/loach/articles/publish_puresharp)

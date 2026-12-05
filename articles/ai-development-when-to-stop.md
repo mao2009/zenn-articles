@@ -171,3 +171,10 @@ AI時代に必要なのは、品質を追求し続けるエージェントだけ
 これが、AI駆動開発における過剰品質の抑制だと考えています。
 
 ※本記事は開発経験に基づく考察であり、コスト削減効果を定量的に実証したものではありません。
+
+## 関連記事
+
+- [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
+- [AI駆動開発でGUIテストの完了を待つことをやめる ― 非同期テストキューの設計](https://zenn.dev/loach/articles/ai-gui-test-async-queue)
+- [AI時代のリファクタリング ― AIが保守するコードにも綺麗な設計は必要なのか？](https://zenn.dev/loach/articles/refactoring-in-ai-era)
+- [AIに「出来ない」を実装する ― プロンプトに頼らないコーディング制約](https://zenn.dev/loach/articles/implementing-you-cant-for-ai)

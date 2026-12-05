@@ -160,3 +160,9 @@ AIに自由にコードを提案させることと、それを受け入れるこ
 **AIに「出来ない」を覚えさせるのではなく、開発環境に「出来ない」を実装する。**
 
 そのための試みとして、ArchitectureAnalyzer、PureSharp、PolicySharpを開発しています。
+
+## 関連記事
+
+- [設計書だけでは守れないので、C#のアーキテクチャルールをコンパイル時にチェックするAnalyzerを作った](https://zenn.dev/loach/articles/architecture-analyzer)
+- [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)
+- [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
