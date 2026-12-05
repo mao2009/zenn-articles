@@ -2,6 +2,7 @@
 title: "Why I Could Not Replace Windows GUI Testing with LiberNT and Wine"
 published: true
 tags: [dotnet, wpf, testing, linux]
+devto_id: 5194386
 ---
 
 ## Why I tried alternatives
