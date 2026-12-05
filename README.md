@@ -27,3 +27,14 @@ Use Qiita for concise, search-oriented and practical topics such as troubleshoot
 - If selected files exist but `DEVTO_API_KEY` is missing, publication fails rather than silently reporting success.
 
 Regression tests: `python -m unittest discover -s tests -p 'test_publish_devto.py' -v`. Tests mock all DEV.to API calls and never publish real articles.
+
+## Same-site related article links
+
+When creating or updating an article, check previously published articles in the same publishing channel. Add a short related-articles section with directly relevant public article links, and update older related articles to link back when useful. Do not force links between unrelated topics.
+
+- Use public same-site URLs rather than repository source links or links to another publishing channel.
+- Use known Zenn account and article slugs for published articles; for Qiita, use existing item IDs from `.qiita-ids.json`; for DEV.to, use verified article URLs or Forem's published-article short-link route derived from existing `devto_id`; for Hatena, use recorded public URLs or confirmed custom URLs.
+- Check publication state and identifiers before adding links. Do not link drafts or invent missing URLs. Preserve existing article IDs and metadata.
+- Avoid self-links and duplicate links, including links already present in the body. For ongoing devlogs, prefer previous/next entries.
+- Only update existing published files whose publishing identity is known. Respect the separate Qiita policy above for legacy mirrored posts.
+- Use the existing publishing workflows for changed files; never republish the entire archive just to refresh links.
