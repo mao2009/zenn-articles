@@ -69,3 +69,7 @@ It also makes OpenCode behave more like many chat and editor-oriented interfaces
 Keybindings are a small detail, but AI coding tools are used interactively for long periods. Small interaction problems become surprisingly expensive when repeated all day.
 
 For me, separating newline and submit made OpenCode much more comfortable to use.
+
+## Related articles
+
+- [Preventing Accidental OpenCode Exits with Ctrl+C](https://dev.to/a/jl13a)

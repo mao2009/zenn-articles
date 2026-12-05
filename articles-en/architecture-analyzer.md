@@ -194,3 +194,9 @@ By moving the rules into a machine-readable contract and validating them during 
 ArchitectureAnalyzer is open source, and the project is available here:
 
 https://github.com/mao2009/ArchitectureAnalyzer
+
+## Related articles
+
+- [Implementing 'You Can't' for AI Coding Agents](https://dev.to/a/53pda)
+- [PureSharp: Bringing Functional Safety to C# with Roslyn Analyzers](https://dev.to/a/5n13a)
+- [Refactoring in the AI Era: Does Clean Code Still Matter When AI Maintains It?](https://dev.to/a/4ap8b)

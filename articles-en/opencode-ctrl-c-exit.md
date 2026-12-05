@@ -46,3 +46,7 @@ Separating "interrupt what is happening" from "close the entire application" mak
 This is a tiny configuration change, but it removed one of the most annoying sources of accidental session loss for me.
 
 If you use OpenCode inside a terminal and frequently hit `Ctrl + C` out of habit, remapping `app_exit` is worth doing early.
+
+## Related articles
+
+- [Using Ctrl+Enter to Submit in OpenCode and Enter for New Lines](https://dev.to/a/1n13a)

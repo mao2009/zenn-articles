@@ -162,3 +162,10 @@ Instead of expecting AI to remember everything it must never do, we can create d
 That is the direction I'm exploring with ArchitectureAnalyzer, PureSharp, and PolicySharp.
 
 The goal isn't less capable AI. It's more predictable, maintainable AI-assisted software development.
+
+## Related articles
+
+- [Enforcing C# Architecture Rules at Compile Time with a Roslyn Analyzer](https://dev.to/a/h713a)
+- [The Overengineering Problem in AI-Driven Development: Teaching AI Agents When to Stop](https://dev.to/a/8k29b)
+- [Refactoring in the AI Era: Does Clean Code Still Matter When AI Maintains It?](https://dev.to/a/4ap8b)
+- [PureSharp: Bringing Functional Safety to C# with Roslyn Analyzers](https://dev.to/a/5n13a)

@@ -114,3 +114,8 @@ That balance is what makes Roslyn analyzers attractive for this kind of develope
 PureSharp is open source here:
 
 https://github.com/mao2009/PureSharp
+
+## Related articles
+
+- [Enforcing C# Architecture Rules at Compile Time with a Roslyn Analyzer](https://dev.to/a/h713a)
+- [Implementing 'You Can't' for AI Coding Agents](https://dev.to/a/53pda)

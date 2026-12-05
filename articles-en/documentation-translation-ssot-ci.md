@@ -123,3 +123,8 @@ Making one language canonical and validating translation freshness in CI gives t
 > translations may lag temporarily, but they cannot silently pretend to be current.
 
 That small distinction makes documentation easier to maintain and safer to consume.
+
+## Related articles
+
+- [Refactoring in the AI Era: Does Clean Code Still Matter When AI Maintains It?](https://dev.to/a/4ap8b)
+- [The Overengineering Problem in AI-Driven Development: Teaching AI Agents When to Stop](https://dev.to/a/8k29b)
