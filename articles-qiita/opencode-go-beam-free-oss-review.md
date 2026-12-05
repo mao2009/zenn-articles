@@ -122,3 +122,8 @@ AIのモデル選定では、単純な性能だけでなく、使用量、コス
 参考：[OpenCode Go公式ドキュメント](https://opencode.ai/docs/console/go/)
 
 ※2026年11月時点の個人的な利用経験に基づく記事です。
+
+## 関連記事
+
+- [OpenCodeがCtrl + Cで不意に終了するのを防ぐ設定方法](https://qiita.com/items/4e4f76efbe040a16bebd)
+- [AIコーディングエージェントの過剰品質を抑制する ― 完了条件とレビュー基準の設計](https://qiita.com/items/50f03d6bf3c0c8aaaa5a)

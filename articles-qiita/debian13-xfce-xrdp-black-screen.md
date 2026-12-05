@@ -277,3 +277,7 @@ RDPのログイン画面までは表示されるのに、その直後に切断�
 - [Debian -- Details of package xorgxrdp in trixie](https://packages.debian.org/trixie/xorgxrdp)
 - [Debian Wiki: Xsession](https://wiki.debian.org/Xsession/)
 - [Debian Manpages: Xsession(5)](https://manpages.debian.org/trixie/x11-common/Xsession.5.en.html)
+
+## 関連記事
+
+- [PowerShellでGUIテストを非同期キュー化してAIエージェントの待機時間を減らす](https://qiita.com/items/d7fc8c8d4fb92fcc68ee)
