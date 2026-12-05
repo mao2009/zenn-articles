@@ -98,3 +98,7 @@ If you work on HuC6280 assembly, CD-ROM² emulation, firmware replacement, or re
 **GitHub:** https://github.com/mao2009/oss-pce-cd-bios
 
 *This project is independent of NEC, Hudson Soft, Konami, and other rights holders. It does not distribute proprietary BIOS images, commercial games, or game-derived disc data.*
+
+## Related devlogs
+
+- [Next devlog: 2026-10-21](https://dev.to/a/jn0ia)

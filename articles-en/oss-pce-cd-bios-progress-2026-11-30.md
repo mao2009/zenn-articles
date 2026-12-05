@@ -8,7 +8,7 @@ devto_id: 5148297
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
 
-[The November 26 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-26.md) described an explicitly authorized local commercial-disc diagnostic reaching candidate API slot `$2C` after a sequence of development-only preservation/return stubs.
+[The November 26 update](https://dev.to/a/4f95b) described an explicitly authorized local commercial-disc diagnostic reaching candidate API slot `$2C` after a sequence of development-only preservation/return stubs.
 
 Since then, the most important work has not been another candidate API. It has been **passive reference-firmware observation, stricter evidence accounting, and making a growing GitHub Actions test suite more efficient**.
 
@@ -114,3 +114,7 @@ Observation tracker: https://github.com/mao2009/oss-pce-cd-bios/issues/635
 Key PRs: [#905 full-range observation tooling](https://github.com/mao2009/oss-pce-cd-bios/pull/905) · [#906 observation canon](https://github.com/mao2009/oss-pce-cd-bios/pull/906) · [#911 RUN experiment design](https://github.com/mao2009/oss-pce-cd-bios/pull/911) · [#910 advisory CI optimization](https://github.com/mao2009/oss-pce-cd-bios/pull/910)
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or any other rights holders. It does not distribute proprietary BIOS files, commercial game data, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-12-01](https://dev.to/a/nmc7b)

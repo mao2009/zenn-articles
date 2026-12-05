@@ -8,7 +8,7 @@ devto_id: 5008237
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source project aiming to replace the PC Engine / TurboGrafx-CD System Card firmware.
 
-[The previous update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-06.md) covered a multi-sector synthetic IPL loader running through a separate 256 KiB development image on a pinned Geargrafx core.
+[The previous update](https://dev.to/a/11hna) covered a multi-sector synthetic IPL loader running through a separate 256 KiB development image on a pinned Geargrafx core.
 
 Since then, the most interesting result isn't a larger test count. **Local traces of two commercial CDs now reach BIOS API entry points after the IPL**, rather than stopping at the earlier media-layout mismatch.
 
@@ -83,3 +83,7 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 Implementation evidence: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/status.md
 
 *This is an independent project, unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS images, retail game data, or extracted commercial code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-11-16](https://dev.to/a/2o01b)

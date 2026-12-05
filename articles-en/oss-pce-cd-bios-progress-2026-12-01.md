@@ -8,7 +8,7 @@ devto_id: 5158475
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
 
-[The November 30 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-30.md) covered passive reference-firmware observation, strict treatment of missing evidence, a permission-gated RUN-button experiment design, and CI optimization.
+[The November 30 update](https://dev.to/a/bln6b) covered passive reference-firmware observation, strict treatment of missing evidence, a permission-gated RUN-button experiment design, and CI optimization.
 
 On **December 1, 2026**, the emphasis shifted to a different kind of progress: **building a regression and safety foundation across the project's 81 candidate BIOS API slots**.
 
@@ -90,3 +90,7 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 Selected PRs: [#991 fixture integrity](https://github.com/mao2009/oss-pce-cd-bios/pull/991), [#992 ledgers](https://github.com/mao2009/oss-pce-cd-bios/pull/992), [#995 transfer/stack](https://github.com/mao2009/oss-pce-cd-bios/pull/995), [#997 coverage map](https://github.com/mao2009/oss-pce-cd-bios/pull/997), [#1002 math boundaries](https://github.com/mao2009/oss-pce-cd-bios/pull/1002).
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS files, retail-game data, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-12-02](https://dev.to/a/g5o7b)

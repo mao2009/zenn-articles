@@ -8,7 +8,7 @@ devto_id: 5061185
 
 I'm working on [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original open-source project aiming at a PC Engine / TurboGrafx-CD System Card replacement.
 
-[My November 16 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-16.md) described three experimental services running in one image on synthetic CD media, including a real guest SCSI READ(6) that transferred 2,048 bytes.
+[My November 16 update](https://dev.to/a/2o01b) described three experimental services running in one image on synthetic CD media, including a real guest SCSI READ(6) that transferred 2,048 bytes.
 
 As of **November 18, 2026**, that path has become more concrete. The merged work now includes a reproducible G5 development profile, a **PUBLIC-format multi-sector IPL path wired to three experimental services**, a two-base CD-address prototype, and an intentionally narrow `CD_READ` FIRST-mode implementation.
 
@@ -104,3 +104,7 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 Related changes: [G5 DEV profile #799](https://github.com/mao2009/oss-pce-cd-bios/pull/799), [PUBLIC IPL wiring #801](https://github.com/mao2009/oss-pce-cd-bios/pull/801), [two-base CD_BASE #805](https://github.com/mao2009/oss-pce-cd-bios/pull/805), [CD_READ FIRST #806](https://github.com/mao2009/oss-pce-cd-bios/pull/806).
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS images, commercial game data, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-11-26](https://dev.to/a/4f95b)

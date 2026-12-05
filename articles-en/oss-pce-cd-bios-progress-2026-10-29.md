@@ -77,3 +77,8 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 Implementation status and evidence boundaries: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/status.md
 
 *This project is independent of NEC, Hudson Soft, Konami, and other rights holders. It does not distribute proprietary BIOS images, commercial game images, or game-derived data.*
+
+## Related devlogs
+
+- [Previous devlog: 2026-10-22](https://dev.to/a/a0bia)
+- [Next devlog: 2026-11-06](https://dev.to/a/11hna)

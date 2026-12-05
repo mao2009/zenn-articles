@@ -8,7 +8,7 @@ devto_id: 5166138
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project working toward a PC Engine / TurboGrafx-CD System Card replacement.
 
-[My December 1 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-12-01.md) covered a host-only test sweep across all 81 candidate API slots.
+[My December 1 update](https://dev.to/a/nmc7b) covered a host-only test sweep across all 81 candidate API slots.
 
 This update has three concrete developments: **the ordinary DEV implementation count has increased from 18 to 22**, a **bank-switched experimental API call has been demonstrated on pinned Geargrafx**, and **CI staging now has a dependency-aware parallel executor**.
 
@@ -128,3 +128,7 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 Key PRs: [#1022 docs](https://github.com/mao2009/oss-pce-cd-bios/pull/1022) · [#1023 multibank PoC](https://github.com/mao2009/oss-pce-cd-bios/pull/1023) · [#1041 CI scheduling](https://github.com/mao2009/oss-pce-cd-bios/pull/1041) · [#1042 migration design](https://github.com/mao2009/oss-pce-cd-bios/pull/1042).
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS files, commercial game images, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-12-03](https://dev.to/a/kc88b)

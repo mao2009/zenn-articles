@@ -8,7 +8,7 @@ devto_id: 5173084
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project aimed at eventually building a PC Engine / TurboGrafx-CD System Card replacement.
 
-[My December 2 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-12-02.md) covered the ordinary DEV count reaching 22/81, the first experimental multibank proof of concept, and the bottleneck that kept CI parallel scheduling from producing a large speedup.
+[My December 2 update](https://dev.to/a/g5o7b) covered the ordinary DEV count reaching 22/81, the first experimental multibank proof of concept, and the bottleneck that kept CI parallel scheduling from producing a large speedup.
 
 As of **December 3, 2026, around 15:00 JST**, the project has made substantial progress in two foundations: **generalizing the experimental multibank machinery** and **creating an 81-entry black-box test ledger plus a common runner prototype**.
 

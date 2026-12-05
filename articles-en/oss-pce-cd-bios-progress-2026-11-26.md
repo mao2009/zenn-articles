@@ -8,7 +8,7 @@ devto_id: 5121094
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original open-source project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
 
-[In the November 18 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-18.md), I described a PUBLIC IPL loader connected to experimental CD services, including a narrowly scoped 2,048-byte READ(6) path.
+[In the November 18 update](https://dev.to/a/poo1b), I described a PUBLIC IPL loader connected to experimental CD services, including a narrowly scoped 2,048-byte READ(6) path.
 
 As of **November 26, 2026**, the most interesting progress is in **finding the next commercial-disc blocker**. With a series of opt-in diagnostic return bodies and an extended API-entry observer, a locally authorized trace now reaches candidate slot **`$2C` (EX_IRQON)** on one test disc.
 
@@ -113,3 +113,7 @@ Commercial-boot observation tracker: https://github.com/mao2009/oss-pce-cd-bios/
 Research PRs: [#837 observer + EX_IRQON](https://github.com/mao2009/oss-pce-cd-bios/pull/837) · [#839 EX_IRQON/IRQOFF pair (open)](https://github.com/mao2009/oss-pce-cd-bios/pull/839)
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or any other rights holders. It does not distribute proprietary BIOS images, commercial game assets, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-11-30](https://dev.to/a/bln6b)

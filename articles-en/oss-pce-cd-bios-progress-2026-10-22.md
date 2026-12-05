@@ -89,3 +89,8 @@ Going from one to eight implemented DEV entries is meaningful progress. Keeping 
 **Repository:** https://github.com/mao2009/oss-pce-cd-bios
 
 *This is an independent project, unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS images, commercial game images, or game-derived content.*
+
+## Related devlogs
+
+- [Previous devlog: 2026-10-21](https://dev.to/a/jn0ia)
+- [Next devlog: 2026-10-29](https://dev.to/a/ijoka)

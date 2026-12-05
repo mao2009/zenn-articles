@@ -88,3 +88,8 @@ If you're interested in HuC6280 assembly, firmware replacement, CD-ROM² devices
 **Repository:** https://github.com/mao2009/oss-pce-cd-bios
 
 *This is an independent project, unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not distribute proprietary BIOS images, commercial game images, or game-derived data.*
+
+## Related devlogs
+
+- [Previous devlog: 2026-10-16](https://dev.to/a/51dga)
+- [Next devlog: 2026-10-22](https://dev.to/a/a0bia)

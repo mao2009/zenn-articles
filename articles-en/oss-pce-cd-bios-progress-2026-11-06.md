@@ -8,7 +8,7 @@ devto_id: 4985527
 
 I'm building [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an original, open-source replacement project for the PC Engine / TurboGrafx-CD System Card BIOS.
 
-[My previous update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-10-29.md) covered 14 development-only routines out of 81 candidate BIOS entry points, plus a synthetic CUE/BIN generator and an independent host-side oracle.
+[My previous update](https://dev.to/a/ijoka) covered 14 development-only routines out of 81 candidate BIOS entry points, plus a synthetic CUE/BIN generator and an independent host-side oracle.
 
 As of **November 6, 2026**, the number of DEV entry points is still **14/81**. The meaningful progress this week is elsewhere: **the project can load and execute a multi-sector, self-authored IPL through a separate 256 KiB development image on a pinned Geargrafx core**.
 
@@ -91,3 +91,7 @@ Dated implementation status: https://github.com/mao2009/oss-pce-cd-bios/blob/mai
 DEV IPL boot notes: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/dev-ipl-boot.md
 
 *This project is independent of NEC, Hudson Soft, Konami, and other rights holders. It does not distribute proprietary BIOS images, commercial game data, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-11-10](https://dev.to/a/dgooa)

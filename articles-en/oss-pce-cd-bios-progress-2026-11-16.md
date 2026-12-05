@@ -8,7 +8,7 @@ devto_id: 5044938
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an open-source PC Engine / TurboGrafx-CD System Card replacement project.
 
-[In the November 10 update](https://github.com/mao2009/zenn-articles/blob/main/articles-en/oss-pce-cd-bios-progress-2026-11-10.md), I described a local commercial-disc diagnostic reaching BIOS API entry points. That was an observation milestone: the original API implementations were still missing, and no game title screen appeared.
+[In the November 10 update](https://dev.to/a/dgooa), I described a local commercial-disc diagnostic reaching BIOS API entry points. That was an observation milestone: the original API implementations were still missing, and no game title screen appeared.
 
 This week's progress moves from **observing calls** to **executing a sequence of three project-defined experimental service bodies** on the pinned Geargrafx core.
 
@@ -96,3 +96,7 @@ Detailed G5 synthetic evidence: https://github.com/mao2009/oss-pce-cd-bios/blob/
 Current ledger and implementation notes: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/status.md
 
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or other rights holders and does not publish proprietary BIOS images, commercial game data, or extracted copyrighted code.*
+
+## Related devlogs
+
+- [Next devlog: 2026-11-18](https://dev.to/a/poo1b)
