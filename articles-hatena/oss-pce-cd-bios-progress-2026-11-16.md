@@ -87,3 +87,7 @@ GitHub: https://github.com/mao2009/oss-pce-cd-bios
 G5実験の進捗資料: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/g5-progress-2026-11-13.md
 
 ※ 本プロジェクトはNEC、Hudsonなどの各権利者とは無関係です。純正BIOSや商用ゲーム由来のデータ・コードは公開していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-11-18](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-11-18)

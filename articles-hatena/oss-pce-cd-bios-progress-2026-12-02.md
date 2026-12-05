@@ -125,3 +125,7 @@ ROM容量対策も並行しています。[PR #1043](https://github.com/mao2009/
 主要PR: [#1022 ドキュメント同期](https://github.com/mao2009/oss-pce-cd-bios/pull/1022) / [#1023 マルチバンクPoC](https://github.com/mao2009/oss-pce-cd-bios/pull/1023) / [#1041 CI並列実行基盤](https://github.com/mao2009/oss-pce-cd-bios/pull/1041) / [#1042 正式移行設計](https://github.com/mao2009/oss-pce-cd-bios/pull/1042)
 
 ※ 本プロジェクトはNEC・Hudson等の権利者とは無関係です。純正BIOSや市販ゲーム由来のデータ・コードを公開・再配布するものではありません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-12-03](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-12-03)

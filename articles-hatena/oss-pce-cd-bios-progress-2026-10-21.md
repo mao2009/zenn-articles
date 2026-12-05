@@ -55,3 +55,7 @@ CD関連では、前回の「CDから通常のRAMにセクターを読み込む�
 プロジェクト: https://github.com/mao2009/oss-pce-cd-bios
 
 ※ 本プロジェクトは権利者とは無関係です。純正BIOS、商用ゲーム、ゲーム由来のデータは配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-10-22](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-10-22)

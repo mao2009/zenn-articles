@@ -85,3 +85,7 @@ GitHub: https://github.com/mao2009/oss-pce-cd-bios
 DEV IPLの技術資料: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/dev-ipl-boot.md
 
 ※ 本プロジェクトは各権利者と無関係です。純正BIOS、商用ゲームやゲーム由来のデータは配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-11-10](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-11-10)

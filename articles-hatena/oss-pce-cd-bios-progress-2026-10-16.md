@@ -74,3 +74,7 @@ System Cardの呼び出し口については、**81スロットの候補を並�
 GitHub: https://github.com/mao2009/oss-pce-cd-bios
 
 ※ 本プロジェクトはNEC・Hudsonなどの権利者とは無関係です。純正BIOS、ゲームROM、CDイメージやゲーム由来のデータは配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-10-21](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-10-21)

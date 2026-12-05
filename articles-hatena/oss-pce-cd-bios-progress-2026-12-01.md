@@ -90,3 +90,7 @@ HuC6280向けの小さなROMでは、このような数バイトの差も無視�
 主要PR: [#991 fixture](https://github.com/mao2009/oss-pce-cd-bios/pull/991) / [#992 台帳](https://github.com/mao2009/oss-pce-cd-bios/pull/992) / [#995 転送・スタック](https://github.com/mao2009/oss-pce-cd-bios/pull/995) / [#997 81スロット](https://github.com/mao2009/oss-pce-cd-bios/pull/997) / [#1002 数学](https://github.com/mao2009/oss-pce-cd-bios/pull/1002)
 
 ※ 本プロジェクトはNEC・Hudson等の各権利者とは無関係です。純正BIOS・商用ゲームのデータや抽出コードを配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-12-02](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-12-02)

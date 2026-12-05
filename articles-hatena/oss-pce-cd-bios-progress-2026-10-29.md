@@ -67,3 +67,7 @@ GitHub: https://github.com/mao2009/oss-pce-cd-bios
 進捗・制限事項: https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/status.md
 
 ※ 本プロジェクトはNEC・Hudsonなどの各権利者とは無関係です。純正BIOS、商用ゲームやゲーム由来のデータは配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-11-06](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-11-06)

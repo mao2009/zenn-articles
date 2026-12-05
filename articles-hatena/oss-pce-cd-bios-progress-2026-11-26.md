@@ -104,3 +104,7 @@ BIOS実装とは別に、開発支援用の破壊的コマンドガードも前�
 G5観測・課題: https://github.com/mao2009/oss-pce-cd-bios/issues/802
 
 ※ 本プロジェクトはNEC・Hudson等の各権利者とは無関係です。純正BIOSや商用ゲーム由来のデータ・コードは配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-11-30](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-11-30)

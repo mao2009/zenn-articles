@@ -94,3 +94,7 @@ GitHub: https://github.com/mao2009/oss-pce-cd-bios
 主要PR: [#801 PUBLIC IPL経路](https://github.com/mao2009/oss-pce-cd-bios/pull/801) / [#805 CD_BASE 2基点](https://github.com/mao2009/oss-pce-cd-bios/pull/805) / [#806 CD_READ FIRST](https://github.com/mao2009/oss-pce-cd-bios/pull/806)
 
 ※ 本プロジェクトはNEC・Hudson等の各権利者とは無関係です。純正BIOSや市販ゲームのデータ・コードを配布するものではありません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-11-26](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-11-26)

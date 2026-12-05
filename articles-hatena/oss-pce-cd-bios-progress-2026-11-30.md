@@ -97,3 +97,7 @@ CD側の進展も、記録されたPHASEと終了状態の範囲では新たな�
 RUN入力実験設計: https://github.com/mao2009/oss-pce-cd-bios/pull/911
 
 ※ 本プロジェクトはNEC・Hudson等の権利者とは無関係です。純正BIOSや商用ゲーム由来のデータ・コードを配布していません。
+
+## 関連する開発進捗
+
+- [次回の開発進捗：2026-12-01](https://loach12.hatenablog.com/entry/oss-pce-cd-bios-progress-2026-12-01)
