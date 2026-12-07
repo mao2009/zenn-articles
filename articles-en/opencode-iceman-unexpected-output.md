@@ -3,6 +3,7 @@ title: "Possible LLM Training Data Leakage? OpenCode Go Unexpectedly Output 12,3
 published: true
 tags: ["ai", "security", "llm", "opencode"]
 description: "An incident report on unexpected document-like output from Iceman Contributor Free during a normal coding task, with alternative explanations and investigation steps."
+devto_id: 5202545
 ---
 
 ## Introduction
