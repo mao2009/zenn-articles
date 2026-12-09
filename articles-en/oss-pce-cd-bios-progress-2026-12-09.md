@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: RUN-Conditioned CD Activity, Black-Box Evidenc
 published: true
 description: "Pure System Card BIOS observations now show RUN-conditioned CD activity on pinned Geargrafx, while a trace-overflow confound overturns an earlier EDC/ECC hypothesis. Compatibility remains unverified."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5219204
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project aiming toward a PC Engine / TurboGrafx-CD System Card replacement.
