@@ -236,6 +236,8 @@ How do you define stopping criteria for your AI coding agents? Have you encounte
 
 ## Related articles
 
+- [Quality Gate Debt: When Your Test Infrastructure Becomes the Bottleneck in AI-Driven Development](https://dev.to/a/p3hbb)
+
 - [Refactoring in the AI Era: Does Clean Code Still Matter When AI Maintains It?](https://dev.to/a/4ap8b)
 - [Implementing 'You Can't' for AI Coding Agents](https://dev.to/a/53pda)
 - [Enforcing C# Architecture Rules at Compile Time with a Roslyn Analyzer](https://dev.to/a/h713a)

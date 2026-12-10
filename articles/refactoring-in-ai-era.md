@@ -166,6 +166,8 @@ AI時代に求められるのは、必ずしも最も美しいコードではあ
 
 ## 関連記事
 
+- [AI駆動開発でテスト基盤が開発を妨げ始めた ― 品質保証の仕組みも技術的負債になる](https://zenn.dev/loach/articles/quality-gate-debt)
+
 - [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)
 - [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
 - [OSSの英語ドキュメントをSSOTにして、翻訳の陳腐化をCIで検出する](https://zenn.dev/loach/articles/documentation-translation-ssot-ci)

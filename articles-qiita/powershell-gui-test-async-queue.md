@@ -165,6 +165,8 @@ GUIテストを無理に並列化するのではなく、開発作業とGUIテ�
 
 ## 関連記事
 
+- [AI駆動開発で増えすぎたテストを棚卸しする ― .NET業務アプリの検証コストを見直す](https://qiita.com/items/9bd9cd742c89c926b6cd)
+
 - [.NETプロジェクトでCI・テストを段階化する ― Fast・Related・Fullの使い分け](https://qiita.com/items/ddfc65735cb063a4636e)
 - [AIコーディングエージェントの過剰品質を抑制する ― 完了条件とレビュー基準の設計](https://qiita.com/items/50f03d6bf3c0c8aaaa5a)
 - [Debian 13 + Xfce + xrdpで「黒画面になってすぐ切断される」問題を解決した](https://qiita.com/items/1837f3d8663b1c1de414)

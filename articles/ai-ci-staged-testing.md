@@ -128,6 +128,8 @@ AI駆動開発では、コードの実装速度だけでなく、実装後の検
 
 ## 関連記事
 
+- [AI駆動開発でテスト基盤が開発を妨げ始めた ― 品質保証の仕組みも技術的負債になる](https://zenn.dev/loach/articles/quality-gate-debt)
+
 - [AI駆動開発でGUIテストの完了を待つことをやめる ― 非同期テストキューの設計](https://zenn.dev/loach/articles/ai-gui-test-async-queue)
 - [AI時代のリファクタリング ― AIが保守するコードにも綺麗な設計は必要なのか？](https://zenn.dev/loach/articles/refactoring-in-ai-era)
 - [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)

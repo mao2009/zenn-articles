@@ -223,6 +223,8 @@ AIに品質を向上させる指示を与えるだけでは、開発全体が最
 
 ## 関連記事
 
+- [AI駆動開発で増えすぎたテストを棚卸しする ― .NET業務アプリの検証コストを見直す](https://qiita.com/items/9bd9cd742c89c926b6cd)
+
 - [AIコーディングエージェントのためのリファクタリング ― 何を直し、何を直さないべきか](https://qiita.com/items/1b07d1c67a09d8e5a55d)
 - [.NETプロジェクトでCI・テストを段階化する ― Fast・Related・Fullの使い分け](https://qiita.com/items/ddfc65735cb063a4636e)
 - [PowerShellでGUIテストを非同期キュー化してAIエージェントの待機時間を減らす](https://qiita.com/items/d7fc8c8d4fb92fcc68ee)

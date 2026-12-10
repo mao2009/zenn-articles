@@ -164,5 +164,7 @@ GUIテストを並列化できなくても、GUIテストの待ち時間と開�
 
 ## 関連記事
 
+- [AI駆動開発でテスト基盤が開発を妨げ始めた ― 品質保証の仕組みも技術的負債になる](https://zenn.dev/loach/articles/quality-gate-debt)
+
 - [AI駆動開発時代のCI・テスト設計 ― 全テストを毎回実行することをやめる](https://zenn.dev/loach/articles/ai-ci-staged-testing)
 - [AI駆動開発時代の過剰品質 ― AIに「十分なところで止める」ことを教える](https://zenn.dev/loach/articles/ai-development-when-to-stop)
