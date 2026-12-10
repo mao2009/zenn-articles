@@ -3,6 +3,7 @@ title: "Quality Gate Debt: When Your Test Infrastructure Becomes the Bottleneck 
 published: true
 tags: ["ai", "testing", "softwareengineering", "devops"]
 description: "Why verification infrastructure can accumulate technical debt, and how to audit test costs without bypassing required quality gates."
+devto_id: 5231667
 ---
 
 ## Introduction
