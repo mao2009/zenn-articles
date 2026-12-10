@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: Normal DEV Goes Multibank, 23 of 81 Routines, 
 published: true
 description: "Normal DEV multibank support is now merged, EX_DSPON raises project-defined routines to 23/81, and real-core tests grow. Genuine BIOS ABI verification remains zero."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5227556
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source project researching a future PC Engine / TurboGrafx-CD System Card replacement.
