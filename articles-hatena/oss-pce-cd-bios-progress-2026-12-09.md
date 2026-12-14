@@ -14,6 +14,8 @@ PCエンジンCD-ROM²のオープンソースSystem Card互換BIOSを目指し�
 
 もちろん、**市販ゲームのタイトル画面到達も純正BIOSのAPI互換性検証も、まだ達成していません**。観測事実・合成実験・自作DEV実装の検証を混同せずに整理します。
 
+エミュレーションに馴染みのない方向けに補足すると、ブラックボックス検証は内部実装を調べず外部から挙動を観測する方法です。IPLは初期プログラムローダー、WRAMは作業用RAM、ABIはバイナリレベルの呼出し規約です。今回の教訓は、ログにないことと実際に起きていないことを区別する必要がある、という点です。
+
 ## 純正BIOSの観測：RUN入力のある条件でCD読み込みを確認
 
 今回、[PR #1112](https://github.com/mao2009/oss-pce-cd-bios/pull/1112) で、R23〜R32にわたるブラックボックス観測の確認済み・範囲限定の知見を、リポジトリの[観測結果文書](https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/blackbox-geargrafx-observation-findings.md)にまとめました。
