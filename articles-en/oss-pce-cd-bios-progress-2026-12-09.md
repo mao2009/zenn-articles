@@ -14,6 +14,8 @@ Between then and **December 9, 2026**, a more substantive kind of progress emerg
 
 No retail title screen, natural synthetic IPL execution on the genuine BIOS, or independently verified reference API ABI has been demonstrated. This update is about evidence quality and limited measured behavior—not claiming compatibility.
 
+For readers new to emulation: black-box testing observes external behavior without inspecting the firmware implementation. IPL is the initial program loader; WRAM is working RAM, and ABI is the binary-level calling contract. The key lesson here is that a missing trace event is not proof of absent behavior.
+
 ## Genuine firmware observations: CD activity with RUN input
 
 [PR #1112](https://github.com/mao2009/oss-pce-cd-bios/pull/1112), merged on December 9, consolidates selected R23–R32 findings into a [versioned repository document](https://github.com/mao2009/oss-pce-cd-bios/blob/main/docs/blackbox-geargrafx-observation-findings.md).
