@@ -5,8 +5,12 @@ tags: [dotnet, wpf, testing, linux]
 devto_id: 5194386
 ---
 
+**Takeaway:** Starting a WPF application is not the same as running reliable GUI automation. I retained Windows for GUI validation and reduced unnecessary test runs instead.
+
 ## Why I tried alternatives
 Parallel AI-assisted development can turn Windows GUI test sessions into a scarce shared resource. For a .NET 10 WPF application using Codeer.Friendly, I explored LiberNT under QEMU and Wine under Linux instead of assuming that more Windows instances were the only answer.
+
+LiberNT was evaluated as a lightweight Windows-compatible environment under QEMU; Wine is a compatibility layer for running Windows applications on Linux. Codeer.Friendly is a .NET GUI automation library.
 
 ## What happened
 The following is a summary of my experiment notes, not a general compatibility matrix. Exact build numbers and reproduction logs are not included.
@@ -26,6 +30,8 @@ GUI automation also needs process attachment, communication, focus, input, windo
 
 ## What I chose instead
 I retained Windows for GUI validation. Ordinary development makes GUI tests opt-in, while high-risk GUI changes require targeted validation. Periodic regression and release validation remain necessary. Untested changes must never be labeled GUI-validated.
+
+For example, a change to business logic can start with non-GUI tests; a change to window focus or input should receive targeted GUI validation. This is an illustrative selection rule, not a measured result.
 
 The lesson is to optimize the demand for expensive tests as well as their execution environment. I have not quantified the savings yet.
 
