@@ -16,6 +16,8 @@ The verified snapshot is **main `062206a84bc8` on December 10, 2026, around 12:0
 
 These are development and test milestones, not proof of a retail-compatible BIOS. Genuine reference-firmware ABI verification remains **0/81**.
 
+For readers following emulator or firmware development: DEV means the project-defined development ROM, not verified original firmware compatibility. Multibank layout distributes code across switchable ROM regions; ABI means the binary-level calling contract. The architectural change creates room for implementation, while real-core tests and genuine-firmware observations address separate verification questions.
+
 ## 1. Multibank is no longer only an experimental side build
 
 Earlier progress demonstrated moving one API body into an extra ROM bank while keeping a public table entry and dispatcher in common Bank0. But the ordinary DEV firmware had not yet adopted the architecture.
