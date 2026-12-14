@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: 26 of 81 DEV Routines, Bank4/Bank5 Migration, 
 published: true
 description: "Three more DEV-only routines are merged, experimental Bank0 headroom improves through two migrations, and natural genuine-BIOS $4A traces clarify—but do not resolve—the boot blocker."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5258612
 ---
 
 I'm developing [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent, original open-source research project working toward a compatible PC Engine / TurboGrafx-CD System Card replacement.
