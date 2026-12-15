@@ -135,4 +135,6 @@ Repository: https://github.com/mao2009/oss-pce-cd-bios
 
 Key PRs: [#1204 MA_ATNI](https://github.com/mao2009/oss-pce-cd-bios/pull/1204) · [#1193 EX_DSPOFF](https://github.com/mao2009/oss-pce-cd-bios/pull/1193) · [#1218 G5 build contract](https://github.com/mao2009/oss-pce-cd-bios/pull/1218) · [#1227 executable provenance](https://github.com/mao2009/oss-pce-cd-bios/pull/1227) · [#1233 normal-DEV MA_SQRT draft](https://github.com/mao2009/oss-pce-cd-bios/pull/1233).
 
+If you found this devlog useful or are interested in the project, please consider [⭐ starring oss-pce-cd-bios on GitHub](https://github.com/mao2009/oss-pce-cd-bios). It helps more developers discover the project.
+
 *This independent project is unaffiliated with NEC, Hudson Soft, Konami, or other rights holders. It does not publish proprietary BIOS bytes, commercial media contents, or extracted copyrighted code. Genuine-firmware observations remain limited to authorized local, read-only use.*
