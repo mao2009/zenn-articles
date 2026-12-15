@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: 28/81 DEV Routines and More Trustworthy Geargr
 published: true
 description: "Two DEV-only APIs merged, bringing the inventory to 28/81. G5 build boundaries, debugger/MCP integration, and executed-core provenance also improved; reference ABI remains unverified."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5268066
 ---
 
 I'm building [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project working toward a PC Engine / TurboGrafx-CD System Card-compatible firmware.
