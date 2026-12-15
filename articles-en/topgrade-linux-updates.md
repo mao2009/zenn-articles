@@ -3,6 +3,7 @@ title: "Topgrade: One Command to Update Your Linux Tools"
 published: true
 tags: ["linux", "rust", "opensource", "productivity"]
 description: "Simplify everyday Linux maintenance by coordinating updates across existing package managers with Topgrade."
+devto_id: 5273792
 ---
 
 ## Package managers are useful. Remembering every update command is not.
