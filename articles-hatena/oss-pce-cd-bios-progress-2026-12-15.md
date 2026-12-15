@@ -103,4 +103,6 @@ PCエンジンCD-ROM²向けのオープンソースSystem Card互換BIOSを目�
 
 主なPR: [#1204 MA_ATNI](https://github.com/mao2009/oss-pce-cd-bios/pull/1204) / [#1193 EX_DSPOFF](https://github.com/mao2009/oss-pce-cd-bios/pull/1193) / [#1218 G5ビルド分離](https://github.com/mao2009/oss-pce-cd-bios/pull/1218) / [#1227 来歴検証](https://github.com/mao2009/oss-pce-cd-bios/pull/1227) / [#1233 MA_SQRT通常DEV移設Draft](https://github.com/mao2009/oss-pce-cd-bios/pull/1233)
 
+この記事が参考になったり、PCエンジン互換BIOSの開発に興味を持っていただけたら、[⭐ GitHubでスターを付けていただけると](https://github.com/mao2009/oss-pce-cd-bios)励みになります。
+
 ※ 本プロジェクトは各権利者と無関係です。純正BIOSのコードや市販媒体の内容は配布していません。純正BIOSの観測は許可されたローカル・読取り専用の範囲で行っています。
