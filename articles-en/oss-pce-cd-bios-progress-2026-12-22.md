@@ -3,6 +3,7 @@ title: "PC Engine CD BIOS Devlog: 30/81 DEV Routines and a Connected IPL Boot Pa
 published: true
 description: "Normal DEV boot now connects logo, READ TOC, PUBLIC IPL loading, and API entry on synthetic media. Two more DEV routines are linked; genuine ABI verification remains 0/81."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5332986
 ---
 
 I'm building [oss-pce-cd-bios](https://github.com/mao2009/oss-pce-cd-bios), an independent open-source research project working toward an original PC Engine / TurboGrafx-CD System Card-compatible BIOS.
