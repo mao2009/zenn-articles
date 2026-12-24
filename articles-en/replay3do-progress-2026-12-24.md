@@ -3,6 +3,7 @@ title: "Building a 3DO Emulator in Rust: Tracing RePlay3DO's Operator Startup Fa
 published: true
 description: "RePlay3DO now runs an independent 3DO boot ROM into disc-OS initialization, but fails during Operator/OpenFolio startup. What CD, SWI, timing, and 5DO trace comparisons reveal."
 tags: [rust, emulation, gamedev, devjournal]
+devto_id: 5353380
 ---
 
 [RePlay3DO](https://github.com/mao2009/RePlay3DO) is an experimental **pure-Rust 3DO emulation platform**.
