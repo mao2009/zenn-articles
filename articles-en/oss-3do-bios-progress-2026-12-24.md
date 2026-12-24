@@ -3,6 +3,7 @@ title: "Building an Independent 3DO Boot ROM: Disc OS and Game Video on 5DO and 
 published: true
 description: "An original 1 MiB ARM60 boot ROM loads the disc OS and reaches retail-game FMV on two emulators. The hard problems now are DIPIR re-entry, disc swaps, and data integrity."
 tags: [opensource, emulation, gamedev, devjournal]
+devto_id: 5353374
 ---
 
 [oss-3do-bios](https://github.com/mao2009/oss-3do-bios) is an independent effort to build a 3DO boot ROM without redistributing the original firmware.
