@@ -3,6 +3,7 @@ title: "It Took 38 Days to Write 9 Bytes of Code"
 published: true
 description: "What a nine-byte compatibility BIOS routine taught me about evidence, tests, and AI-assisted development."
 tags: ["programming", "ai", "opensource", "testing"]
+devto_id: 5369363
 ---
 
 Seven assembly instructions. Nine bytes. Thirty-eight days.
